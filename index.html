@@ -1,0 +1,1116 @@
+# UFO
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛸 UFO解密檔案 2026 | Pentagon UAP Declassified Files</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   COLOR SYSTEM — deep rich dark blue throughout
+   ============================================================ */
+:root {
+  --bg-base:       #020d1f;   /* page background: deep dark blue */
+  --bg-layer1:     #041528;   /* cards / panels */
+  --bg-layer2:     #071e38;   /* hover / active surfaces */
+  --bg-layer3:     #0a2847;   /* borders, highlights */
+  --border-dim:    rgba(0,160,255,0.15);
+  --border-mid:    rgba(0,180,255,0.30);
+  --border-hot:    rgba(255,230,0,0.50);
+
+  --yellow:        #ffe600;
+  --yellow-soft:   #ffd200;
+  --white:         #e8f4ff;
+  --dim:           #7aa0c0;
+  --electric:      #00c8ff;
+  --red:           #ff3030;
+  --green:         #00ff88;
+}
+
+/* ---- RESET ---- */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--white);
+  font-family: 'Noto Sans TC', sans-serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+  min-height: 100vh;
+}
+
+/* ---- DEEP BLUE BACKGROUND LAYERS ---- */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,  rgba(0,80,200,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 60%,   rgba(0,40,140,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 90% 80%,   rgba(0,60,180,0.10) 0%, transparent 60%);
+  pointer-events:none; z-index:0;
+}
+
+/* stars */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(1px 1px at  8% 12%, rgba(255,255,255,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 48%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 37%  8%, rgba(255,255,255,.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 54% 72%, rgba(255,255,255,.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 68% 28%, rgba(255,255,255,.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 88%, rgba(255,255,255,.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 18%, rgba(255,255,255,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 82%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 38%, rgba(255,255,255,.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 62%, rgba(255,255,255,.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at  3% 40%, rgba(255,255,255,.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 95%, rgba(255,255,255,.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 22%, rgba(255,255,255,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 12% 67%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 97% 55%, rgba(255,255,255,.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 42% 85%, rgba(255,255,255,.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 63%  3%, rgba(255,255,255,.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 30%, rgba(255,255,255,.45) 0%, transparent 100%);
+  pointer-events:none; z-index:0;
+  animation: twinkle 9s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from{opacity:.55} to{opacity:1} }
+
+/* scan-line overlay */
+.scanlines {
+  position:fixed; inset:0; pointer-events:none; z-index:999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 3px,
+    rgba(0,0,0,.06) 3px, rgba(0,0,0,.06) 4px
+  );
+}
+
+/* ============================================================
+   TICKER / 跑馬燈
+   ============================================================ */
+.ticker-wrap {
+  position: sticky; top:0; z-index:1000;
+  background: linear-gradient(90deg,#c20000,#8a0000,#c20000);
+  border-bottom: 2px solid var(--yellow);
+  padding: 7px 0;
+  overflow: hidden;
+  box-shadow: 0 3px 20px rgba(200,0,0,.45);
+}
+.ticker-badge {
+  display:inline-block;
+  background: var(--yellow);
+  color:#000;
+  font-family:'Orbitron',monospace;
+  font-weight:900; font-size:.72rem;
+  letter-spacing:3px; padding:3px 14px;
+  margin-right:18px; vertical-align:middle;
+  animation: badge-blink 1.4s step-end infinite;
+}
+@keyframes badge-blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+.ticker-text {
+  display:inline-block; white-space:nowrap;
+  animation: scroll-l 60s linear infinite;
+  font-family:'Share Tech Mono',monospace;
+  font-size:.83rem; letter-spacing:1.5px;
+  color:#fff; vertical-align:middle;
+}
+@keyframes scroll-l {
+  from{ transform:translateX(100vw); }
+  to  { transform:translateX(-100%); }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position:relative; z-index:1;
+  text-align:center;
+  padding: 64px 24px 44px;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%,
+    rgba(0,100,220,.12) 0%, transparent 70%);
+}
+.hero-badge-row {
+  display:flex; justify-content:center; gap:12px;
+  flex-wrap:wrap; margin-bottom:22px;
+}
+.pill {
+  font-family:'Orbitron',monospace;
+  font-size:.65rem; letter-spacing:4px;
+  padding:5px 16px;
+  border-radius:1px;
+}
+.pill-red  { border:2px solid var(--red);      color:var(--red);
+             text-shadow:0 0 10px var(--red);
+             animation:glow-red 2s ease-in-out infinite; }
+.pill-blue { border:2px solid var(--electric); color:var(--electric);
+             text-shadow:0 0 8px var(--electric); }
+@keyframes glow-red {
+  0%,100%{ box-shadow:0 0 6px var(--red); }
+  50%    { box-shadow:0 0 22px var(--red), 0 0 40px rgba(255,48,48,.3); }
+}
+.hero-date {
+  font-family:'Share Tech Mono',monospace;
+  color:var(--electric); font-size:.85rem;
+  letter-spacing:5px; margin-bottom:14px;
+}
+.ufo-glyph {
+  font-size:5.5rem; display:block; margin:16px auto;
+  filter:drop-shadow(0 0 24px rgba(0,200,255,.9));
+  animation:ufo-hover 4s ease-in-out infinite;
+}
+@keyframes ufo-hover {
+  0%,100%{ transform:translateY(0) rotate(-3deg); }
+  50%    { transform:translateY(-20px) rotate(3deg); }
+}
+.hero h1 {
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.9rem,5.5vw,4rem);
+  font-weight:900; color:var(--yellow);
+  text-shadow:0 0 28px rgba(255,230,0,.6), 0 0 60px rgba(255,230,0,.2);
+  letter-spacing:4px; line-height:1.2; margin-bottom:10px;
+}
+.hero h2 {
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(.78rem,2vw,1.1rem);
+  color:var(--electric); letter-spacing:5px;
+  margin-bottom:22px; text-transform:uppercase;
+}
+.signal {
+  display:flex; gap:5px; justify-content:center;
+  margin:12px 0 24px;
+}
+.signal span {
+  display:inline-block; width:7px;
+  background:var(--electric); border-radius:1px;
+  animation:sig 1.6s ease-in-out infinite;
+}
+.signal span:nth-child(1){height:7px;  animation-delay:0s}
+.signal span:nth-child(2){height:14px; animation-delay:.1s}
+.signal span:nth-child(3){height:22px; animation-delay:.2s}
+.signal span:nth-child(4){height:28px; animation-delay:.3s}
+.signal span:nth-child(5){height:22px; animation-delay:.4s}
+.signal span:nth-child(6){height:14px; animation-delay:.5s}
+.signal span:nth-child(7){height:7px;  animation-delay:.6s}
+@keyframes sig { 0%,100%{opacity:.25} 50%{opacity:1} }
+
+.hero-desc {
+  max-width:720px; margin:0 auto 10px;
+  font-size:.98rem; color:var(--dim);
+  line-height:1.85;
+}
+.hero-desc strong { color:var(--electric); }
+.hero-desc a { color:var(--yellow); }
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.rule {
+  border:none; height:1px; max-width:960px;
+  margin:32px auto;
+  background:linear-gradient(90deg,
+    transparent, var(--electric), var(--yellow), var(--electric), transparent);
+  opacity:.6;
+}
+
+/* ============================================================
+   STATS BAR
+   ============================================================ */
+.stats-bar {
+  display:flex; justify-content:center;
+  flex-wrap:wrap; gap:14px;
+  padding:18px 20px; position:relative; z-index:1;
+}
+.stat-card {
+  background: linear-gradient(145deg, #071e38, #041528);
+  border:1px solid var(--border-mid);
+  border-radius:3px; padding:18px 26px;
+  text-align:center; min-width:136px;
+  cursor:pointer; transition:all .3s;
+  box-shadow: inset 0 0 20px rgba(0,100,200,.08);
+}
+.stat-card:hover {
+  border-color:var(--yellow);
+  transform:translateY(-5px);
+  box-shadow:0 10px 32px rgba(255,230,0,.18), inset 0 0 24px rgba(0,120,255,.1);
+}
+.stat-num {
+  font-family:'Orbitron',monospace; font-weight:900;
+  font-size:2.1rem; color:var(--yellow);
+  text-shadow:0 0 18px rgba(255,230,0,.55);
+  display:block;
+}
+.stat-lbl {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.68rem; color:var(--dim);
+  letter-spacing:2px; text-transform:uppercase;
+  display:block; margin-top:5px;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section {
+  max-width:1120px; margin:0 auto 56px;
+  padding:0 22px; position:relative; z-index:1;
+}
+.sec-title {
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.1rem,3vw,1.75rem);
+  font-weight:900; color:var(--yellow);
+  text-align:center; letter-spacing:5px;
+  text-transform:uppercase; margin-bottom:6px;
+  text-shadow:0 0 22px rgba(255,230,0,.38);
+  padding:18px 0 14px;
+  border-top:2px solid rgba(255,230,0,.25);
+}
+.sec-sub {
+  text-align:center; color:var(--electric);
+  font-family:'Share Tech Mono',monospace;
+  font-size:.8rem; letter-spacing:3px;
+  margin-bottom:28px;
+}
+
+/* ============================================================
+   CARDS GRID
+   ============================================================ */
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:18px; margin-top:18px;
+}
+.card {
+  background:linear-gradient(155deg, rgba(7,30,56,.9), rgba(4,21,40,.95));
+  border:1px solid var(--border-dim);
+  border-left:3px solid var(--electric);
+  border-radius:2px; padding:24px;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:all .35s;
+}
+.card::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(0,200,255,.04), transparent);
+  opacity:0; transition:opacity .3s;
+}
+.card:hover::after { opacity:1; }
+.card:hover {
+  border-left-color:var(--yellow);
+  border-color:rgba(255,230,0,.35);
+  transform:translateY(-5px);
+  box-shadow:0 14px 40px rgba(0,160,255,.12), -3px 0 18px rgba(255,230,0,.08);
+}
+.card-icon { font-size:2rem; margin-bottom:10px; display:block; }
+.card-tag {
+  font-family:'Orbitron',monospace; font-size:.7rem;
+  color:var(--yellow); letter-spacing:4px;
+  background:rgba(255,230,0,.08);
+  border:1px solid rgba(255,230,0,.25);
+  display:inline-block; padding:2px 10px; margin-bottom:10px;
+}
+.card h3 {
+  font-family:'Orbitron',monospace; font-size:.92rem;
+  color:var(--white); margin-bottom:9px;
+  line-height:1.45; text-align:center;
+}
+.card p { font-size:.87rem; color:var(--dim); line-height:1.85; }
+.card p strong { color:var(--yellow); }
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.tl { position:relative; padding-left:40px; margin-top:18px; }
+.tl::before {
+  content:''; position:absolute;
+  left:12px; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom,
+    var(--electric), var(--yellow), var(--electric));
+}
+.tl-item {
+  position:relative; margin-bottom:28px;
+  background:linear-gradient(140deg, rgba(7,30,56,.75), rgba(4,21,40,.85));
+  border:1px solid var(--border-dim);
+  border-radius:2px; padding:22px;
+  cursor:pointer; transition:all .3s;
+}
+.tl-item::before {
+  content:'◆'; position:absolute;
+  left:-31px; top:22px;
+  color:var(--electric); font-size:.75rem;
+  text-shadow:0 0 10px var(--electric);
+}
+.tl-item:hover {
+  border-color:rgba(255,230,0,.35);
+  box-shadow:0 0 32px rgba(0,180,255,.1);
+}
+.tl-year {
+  font-family:'Orbitron',monospace; font-size:.8rem;
+  color:var(--yellow); letter-spacing:3px; margin-bottom:8px;
+}
+.tl-item h3 {
+  font-size:.98rem; color:var(--white);
+  margin-bottom:8px; font-weight:700;
+}
+.tl-item p { font-size:.86rem; color:var(--dim); line-height:1.85; }
+.tl-item p strong { color:var(--yellow); }
+
+/* ============================================================
+   ALERT / QUOTE BOX
+   ============================================================ */
+.alert {
+  background:linear-gradient(135deg,
+    rgba(200,50,0,.1), rgba(200,0,0,.04));
+  border:1px solid rgba(255,80,0,.35);
+  border-left:4px solid var(--red);
+  padding:22px 26px; margin:22px 0;
+}
+.alert::before {
+  content:'⚠ OFFICIAL STATEMENT';
+  font-family:'Orbitron',monospace; font-size:.62rem;
+  letter-spacing:3px; color:var(--red);
+  display:block; margin-bottom:10px;
+}
+.alert p { color:var(--white); font-size:.95rem; line-height:1.85; font-style:italic; }
+.alert cite {
+  display:block; font-style:normal;
+  font-family:'Share Tech Mono',monospace;
+  font-size:.73rem; color:var(--yellow); margin-top:10px;
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px; margin-top:18px;
+}
+.gal-item {
+  position:relative; overflow:hidden;
+  border:1px solid var(--border-dim); border-radius:2px;
+  cursor:pointer; background:var(--bg-layer1);
+  transition:all .35s;
+}
+.gal-item:hover {
+  border-color:var(--yellow);
+  box-shadow:0 0 32px rgba(255,230,0,.18);
+  transform:scale(1.025);
+}
+.gal-img {
+  width:100%; height:200px; object-fit:cover; display:block;
+  filter:grayscale(25%) brightness(.82) contrast(1.12);
+  transition:filter .4s;
+}
+.gal-item:hover .gal-img {
+  filter:grayscale(0%) brightness(1) contrast(1.05);
+}
+.gal-stamp {
+  position:absolute; top:10px; right:10px;
+  border:2px solid var(--red); color:var(--red);
+  font-family:'Orbitron',monospace; font-size:.5rem;
+  letter-spacing:3px; padding:2px 7px;
+  transform:rotate(-11deg);
+  text-shadow:0 0 8px var(--red);
+}
+.gal-foot {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(transparent, rgba(2,13,31,.96));
+  padding:22px 12px 12px;
+}
+.gal-label {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.68rem; color:var(--yellow);
+  letter-spacing:2px; display:block;
+}
+.gal-caption { font-size:.76rem; color:var(--dim); margin-top:4px; line-height:1.5; }
+
+/* ============================================================
+   MEDIA TABLE
+   ============================================================ */
+.mtable {
+  width:100%; border-collapse:collapse;
+  margin-top:18px; font-size:.84rem;
+}
+.mtable th {
+  background:rgba(0,160,255,.09);
+  border:1px solid rgba(0,180,255,.25);
+  padding:12px 15px;
+  font-family:'Orbitron',monospace; font-size:.68rem;
+  letter-spacing:2px; color:var(--electric); text-align:center;
+}
+.mtable td {
+  border:1px solid rgba(255,255,255,.06);
+  padding:12px 15px; color:var(--dim); vertical-align:top; line-height:1.75;
+}
+.mtable tr { cursor:pointer; transition:background .2s; }
+.mtable tr:hover td { background:rgba(0,160,255,.07); color:var(--white); }
+.mname {
+  font-family:'Orbitron',monospace; font-size:.77rem;
+  color:var(--yellow); font-weight:700; white-space:nowrap;
+}
+.badge {
+  display:inline-block; padding:2px 8px;
+  font-size:.62rem; font-family:'Share Tech Mono',monospace;
+  letter-spacing:1px; border-radius:2px; margin:2px;
+}
+.b-us { background:rgba(0,80,200,.2);  border:1px solid rgba(0,80,200,.5);  color:#6ab3ff; }
+.b-tw { background:rgba(0,160,100,.2); border:1px solid rgba(0,160,100,.5); color:#5effd0; }
+.b-cn { background:rgba(220,60,60,.2); border:1px solid rgba(220,60,60,.5); color:#ff9a9a; }
+.b-uk { background:rgba(160,0,220,.2); border:1px solid rgba(160,0,220,.5); color:#d97bff; }
+.stag {
+  font-family:'Share Tech Mono',monospace; font-size:.65rem;
+  color:var(--electric); letter-spacing:2px;
+  background:rgba(0,200,255,.07);
+  border:1px solid rgba(0,200,255,.2);
+  display:inline-block; padding:1px 8px;
+  margin:2px; cursor:pointer; transition:all .2s;
+}
+.stag:hover { background:rgba(0,200,255,.2); color:#fff; }
+
+/* ============================================================
+   CONCLUSION
+   ============================================================ */
+.concl {
+  background:linear-gradient(135deg,
+    rgba(0,80,200,.07), rgba(255,230,0,.03));
+  border:1px solid var(--border-mid);
+  border-top:3px solid var(--yellow);
+  padding:32px; text-align:center; margin:28px 0;
+}
+.q-trump {
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1rem,2.5vw,1.45rem);
+  color:var(--yellow);
+  text-shadow:0 0 22px rgba(255,230,0,.55);
+  margin:18px 0; letter-spacing:2px; display:block;
+}
+.concl p { font-size:.97rem; color:var(--white); line-height:1.95; max-width:820px; margin:0 auto; }
+.concl p + p { margin-top:14px; color:var(--dim); font-size:.87rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  text-align:center; padding:42px 22px;
+  border-top:1px solid rgba(0,160,255,.18);
+  position:relative; z-index:1;
+}
+footer p {
+  font-family:'Share Tech Mono',monospace;
+  font-size:.7rem; color:rgba(120,160,200,.45);
+  letter-spacing:1.5px; line-height:2.2;
+}
+footer a { color:var(--electric); text-decoration:none; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.m-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(2,13,31,.93); z-index:9999;
+  backdrop-filter:blur(12px);
+  align-items:center; justify-content:center; padding:20px;
+}
+.m-overlay.on { display:flex; }
+.m-box {
+  background:linear-gradient(160deg, #071e38, #020d1f);
+  border:1px solid rgba(0,180,255,.4);
+  border-top:3px solid var(--yellow);
+  max-width:720px; width:100%;
+  max-height:88vh; overflow-y:auto;
+  padding:34px; position:relative;
+  animation:m-in .32s ease;
+}
+@keyframes m-in {
+  from{ opacity:0; transform:scale(.94) translateY(18px); }
+  to  { opacity:1; transform:scale(1)   translateY(0); }
+}
+.m-close {
+  position:absolute; top:14px; right:18px;
+  background:none;
+  border:1px solid rgba(0,200,255,.3); color:var(--electric);
+  font-family:'Orbitron',monospace; font-size:.76rem;
+  cursor:pointer; padding:4px 12px; transition:all .2s;
+}
+.m-close:hover { background:var(--electric); color:#000; }
+.m-box h2 {
+  font-family:'Orbitron',monospace; color:var(--yellow);
+  font-size:1.05rem; margin-bottom:16px;
+  padding-right:60px; line-height:1.45;
+}
+.m-box p {
+  color:var(--dim); font-size:.9rem;
+  line-height:1.95; margin-bottom:12px;
+}
+.m-box p strong { color:var(--yellow); }
+.m-box a { color:var(--electric); }
+.m-quote {
+  background:rgba(255,230,0,.05);
+  border-left:3px solid var(--yellow);
+  padding:12px 16px; font-style:italic;
+  color:var(--white); margin:12px 0;
+  font-size:.92rem; line-height:1.85;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:600px){
+  .hero h1  { font-size:1.5rem; }
+  .sec-title{ font-size:.98rem; }
+  .stats-bar{ gap:10px; }
+  .stat-card{ min-width:100px; padding:12px; }
+  .stat-num { font-size:1.5rem; }
+  .tl       { padding-left:28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- ====================================================
+     TICKER 跑馬燈
+     ==================================================== -->
+<div class="ticker-wrap">
+  <span class="ticker-badge">🔴 BREAKING</span>
+  <span class="ticker-text">
+    【突發】五角大廈2026年5月8日公布史上最大規模UFO解密檔案，共162份 ★ PENTAGON RELEASES 162 NEVER-BEFORE-SEEN UAP FILES — MAY 8, 2026 ★
+    1966年FBI備忘錄：目擊者親眼看見身高90–120cm、穿太空衣頭戴頭盔之人形生物從UFO走出 ★
+    阿波羅17號1972年月球任務：月面上空驚現三角排列三光點，初步分析疑為「實體物體」★
+    NASA太空人通訊紀錄：形容窗外景象「如美國國慶日煙火」★ 2025年美軍夜間追逐戰：不明物體懸浮→分裂成兩體→高速逃逸，軍方宣告放棄 ★
+    CNN · ABC · NBC · CBS · Bloomberg · NPR 全面報導 ★ WAR.GOV/UFO 開放全民免費存取所有解密資料 ★
+    川普Truth Social：「讓人民自己決定——WHAT THE HELL IS GOING ON?」★
+    國防部長赫格塞斯：「這些藏在機密分類下的檔案長期讓外界有理由揣測，現在是時候讓大家眼見為實！」
+  </span>
+</div>
+
+<!-- ====================================================
+     HERO
+     ==================================================== -->
+<div class="hero">
+  <div class="hero-badge-row">
+    <span class="pill pill-red">⬛ TOP SECRET — NOW DECLASSIFIED</span>
+    <span class="pill pill-blue">WAR.GOV / UFO · PUBLIC ACCESS</span>
+  </div>
+  <div class="hero-date">📅 2026 · 05 · 08 ｜ PENTAGON · WASHINGTON D.C.</div>
+  <span class="ufo-glyph">🛸</span>
+  <h1>UFO 解密檔案<br>全面公開</h1>
+  <h2>Pentagon UAP Declassified Files · Official Release</h2>
+  <div class="signal">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p class="hero-desc">
+    美國戰爭部（五角大廈）奉川普總統指示，於2026年5月8日正式公開史上最大規模UFO機密文件。
+    涵蓋時間跨度近80年，橫跨1940年代至2026年，包含FBI、NASA、國防部及國務院內部機密紀錄。
+    <br><br>
+    <strong>The U.S. Department of Defense released an unprecedented 162 classified UAP files on May 8, 2026,
+    spanning nearly 80 years — accessible to all at
+    <a href="https://www.war.gov/UFO/" target="_blank">war.gov/UFO</a></strong>
+  </p>
+</div>
+
+<hr class="rule">
+
+<!-- ====================================================
+     STATS BAR
+     ==================================================== -->
+<div class="stats-bar">
+  <div class="stat-card" onclick="openModal('s1')">
+    <span class="stat-num" data-target="162">162</span>
+    <span class="stat-lbl">解密文件份數<br>Declassified Files</span>
+  </div>
+  <div class="stat-card" onclick="openModal('s2')">
+    <span class="stat-num" data-target="80">80</span>
+    <span class="stat-lbl">歷史跨度（年）<br>Years of Records</span>
+  </div>
+  <div class="stat-card" onclick="openModal('s3')">
+    <span class="stat-num" data-target="41">41</span>
+    <span class="stat-lbl">影片時長（分）<br>Video Minutes</span>
+  </div>
+  <div class="stat-card" onclick="openModal('s4')">
+    <span class="stat-num" data-target="5">5</span>
+    <span class="stat-lbl">參與政府機構<br>Gov. Agencies</span>
+  </div>
+  <div class="stat-card" onclick="openModal('s5')">
+    <span class="stat-num" data-target="1947">1947</span>
+    <span class="stat-lbl">最早目擊紀錄<br>Earliest Record</span>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ====================================================
+     壹、事件背景
+     ==================================================== -->
+<div class="section">
+  <h2 class="sec-title">📋 壹、事件背景 · Background</h2>
+  <p class="sec-sub">TRUMP DIRECTIVE · PURSUE PROGRAM · GOVERNMENT TRANSPARENCY</p>
+
+  <div class="alert">
+    <p>「這些藏在機密分類下的檔案，長期以來讓外界有正當理由不斷揣測——現在是時候讓美國人民親自看看的時候了。」</p>
+    <cite>— 美國國防部長 Pete Hegseth（皮特·赫格塞斯），2026年5月8日</cite>
+  </div>
+
+  <div class="cards">
+    <div class="card" onclick="openModal('bg1')">
+      <span class="card-icon">🏛️</span>
+      <span class="card-tag">2026 · FEB · TRUMP DIRECTIVE</span>
+      <h3>川普下令解密<br>Trump's Executive Directive</h3>
+      <p>川普總統2026年2月於Truth Social宣布，將指示相關部會正式啟動辨識與解密程序，公開所有涉及<strong>外星生命、UFO與UAP</strong>的政府檔案，以落實「完全且最大限度的透明度」。</p>
+    </div>
+    <div class="card" onclick="openModal('bg2')">
+      <span class="card-icon">🌐</span>
+      <span class="card-tag">PURSUE · 跨機構計畫</span>
+      <h3>五大機構聯合行動<br>Interagency Operation</h3>
+      <p>此次行動由白宮統籌，除五角大廈外，還包括<strong>國家情報總監辦公室、NASA、能源部與FBI</strong>共同參與，官方同步上線 war.gov/UFO 集中存放文件。</p>
+    </div>
+    <div class="card" onclick="openModal('bg3')">
+      <span class="card-icon">🔄</span>
+      <span class="card-tag">ROLLING RELEASE · 持續公開</span>
+      <h3>滾動式持續釋出<br>Ongoing Declassification</h3>
+      <p>五角大廈表示，這是「持續聯合解密與公開工作的<strong>第一步</strong>」，未來將每隔幾週持續釋出新批次文件，共和黨議員魯納要求另公布46起UAP影片。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     貳、重大揭露
+     ==================================================== -->
+<div class="section">
+  <h2 class="sec-title">🔍 貳、重大揭露內容 · Key Revelations</h2>
+  <p class="sec-sub">CLASSIFIED CONTENTS NOW PUBLIC · 解密核心內容完整時間軸</p>
+
+  <div class="tl">
+
+    <div class="tl-item" onclick="openModal('r1')">
+      <div class="tl-year">◉ 1947–1968 ｜ FBI MEGA-FILE</div>
+      <h3>🗂 FBI大型機密卷宗：數百頁目擊紀錄</h3>
+      <p>一份包含<strong>數百頁</strong>目擊者證詞與公眾報告的FBI大型文件正式解密，時間橫跨1947至1968年。此版本比先前FBI釋出版本<strong>遮蔽更少</strong>，揭露更多細節。報告者包括執法人員、執勤軍方人員及商業航空機師等「可信賴人士」。
+      <br><span class="stag">CNN</span><span class="stag">NBC News</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r2')">
+      <div class="tl-year">◉ 1966 · OCT 19 ｜ FBI MEMO — ⚠ 最震撼揭露</div>
+      <h3>👽 1966年FBI備忘錄：目擊穿太空衣人形生物走出UFO</h3>
+      <p>1966年10月19日FBI內部備忘錄，記載目擊者稱看見身高約<strong>三至四英尺（約90–120公分）</strong>的人形生物，身穿疑似太空衣、頭戴頭盔，從已降落的飛行器旁走出。文件指出這些UFO能以<strong>驚人速度無聲移動</strong>，亦可在空中<strong>靜止懸停</strong>，隨即高速離去並從底部發出閃光。<strong>1965年被記載為UFO目擊最多的一年。</strong>
+      <br><span class="stag">Daily Express</span><span class="stag">AOL News</span><span class="stag">New Kerala</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r3')">
+      <div class="tl-year">◉ 1969–1972 ｜ NASA · APOLLO MISSIONS</div>
+      <h3>🌙 阿波羅任務解密通訊：月球異象與「煙火」目擊</h3>
+      <p>文件包含<strong>阿波羅11、12、17號</strong>登月任務太空人機密通訊紀錄。<br>
+      • <strong>阿波羅17號（1972）</strong>：照片顯示月球上空出現<strong>3個呈三角形排列的光點</strong>，初步分析認為可能是「<strong>實體物體</strong>」，五角大廈表示「對此異常現象的性質尚無共識」。<br>
+      • 太空人通訊記載明亮碎片和微粒在空中翻轉，並形容窗外景象<strong>「就像美國7月4日國慶日的煙火」</strong>，亮光四射。
+      <br><span class="stag">自由時報</span><span class="stag">中時新聞網</span><span class="stag">ETtoday</span><span class="stag">Bloomberg</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r4')">
+      <div class="tl-year">◉ 1960s ｜ ASTRONAUT UAP REPORT</div>
+      <h3>🚀 太空人目擊「不明粒子」繞飛飛船</h3>
+      <p>1960年代NASA載人任務機密通訊中，美國太空人描述在飛船外部觀察到<strong>不明「粒子」</strong>在外部飛翔的異常現象，此次是首次完整對外公開，引發廣泛關注。
+      <br><span class="stag">Bloomberg</span><span class="stag">Task & Purpose</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r5')">
+      <div class="tl-year">◉ 2020–2026 ｜ MILITARY VIDEO FOOTAGE</div>
+      <h3>🎥 近代軍方影像：高速機動、懸停、90度急轉彎</h3>
+      <p>約<strong>24段影片（共41分鐘）</strong>記錄2020–2026年全球目擊事件：<br>
+      • <strong>希臘（2023）</strong>：以每小時80英里進行多次<strong>90度急轉彎</strong><br>
+      • <strong>印太地區</strong>：橄欖球形不明物體<br>
+      • <strong>敘利亞</strong>：兩個半透明橙色區域，各出現僅兩秒後消失<br>
+      • 2023年9月FBI報告：無人機飛行員目擊「<strong>線狀物體</strong>」，強光持續5–10秒後突然熄滅消失<br>
+      • FBI草圖：「橢圓青銅色金屬物體，從強光中現身，長<strong>130–195英尺</strong>，瞬間消失」
+      <br><span class="stag">CBS News</span><span class="stag">ETtoday</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r6')">
+      <div class="tl-year">◉ 2025 ｜ NIGHT INTERCEPT — 軍方放棄追捕</div>
+      <h3>✈️ 2025年夜間追逐戰：分裂加速，軍方宣告放棄</h3>
+      <p>2025年美軍夜間追逐事件：<br>
+      ① 美軍軍機鎖定<strong>往西移動</strong>的不明飛行物<br>
+      ② 對方突然<strong>懸浮靜止</strong><br>
+      ③ 瞬間加速並<strong>分裂成兩個個體</strong><br>
+      ④ 兩體往東方向高速逃逸<br>
+      ⑤ 軍方<strong>宣告放棄追捕</strong>
+      <br><span class="stag">Yahoo News TW</span><span class="stag">ETtoday</span></p>
+    </div>
+
+    <div class="tl-item" onclick="openModal('r7')">
+      <div class="tl-year">◉ 2022–2024 ｜ MIDDLE EAST REPORTS</div>
+      <h3>🌍 中東地區：伊拉克、敘利亞、霍爾木茲海峽多起目擊</h3>
+      <p>• <strong>2022年伊拉克</strong>：「一個可能的小型UAP」<br>
+      • <strong>2024年敘利亞</strong>：「來源不明的多道強光」<br>
+      • <strong>2023年</strong>：三組探員目擊橙色大球體向外發射紅色小球<br>
+      • 另有阿聯酋及希臘的美軍報告<br>
+      ABC新聞分析：目擊事件集中在軍事行動地帶，反映美軍在這些地區部署最先進的監控設備。
+      <br><span class="stag">CNN</span><span class="stag">ABC News</span></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====================================================
+     參、官方影像
+     ==================================================== -->
+<div class="section">
+  <h2 class="sec-title">📷 參、官方解密影像 · Declassified Images</h2>
+  <p class="sec-sub">OFFICIAL DEPARTMENT OF DEFENSE · WAR.GOV RELEASED IMAGERY</p>
+
+  <div class="gallery">
+
+    <div class="gal-item" onclick="openModal('i1')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Pentagon_satellite_image.jpg/640px-Pentagon_satellite_image.jpg"
+        alt="Pentagon DoD"
+        onerror="this.style.background='#041528';this.style.height='200px'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">DOD · MAY 8, 2026</span>
+        <div class="gal-caption">五角大廈正式公布UAP解密檔案<br>Pentagon officially releases UAP files</div>
+      </div>
+    </div>
+
+    <div class="gal-item" onclick="openModal('i2')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Apollo_17_The_Last_Moon_Shot_Edit1.jpg/640px-Apollo_17_The_Last_Moon_Shot_Edit1.jpg"
+        alt="Apollo 17"
+        onerror="this.style.background='#041528';this.style.height='200px'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">NASA · APOLLO 17 · 1972</span>
+        <div class="gal-caption">月球表面上空三角排列三光點<br>3 anomalous lights in triangular formation above lunar surface</div>
+      </div>
+    </div>
+
+    <div class="gal-item" onclick="openModal('i3')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tic_Tac_UAP.jpg/640px-Tic_Tac_UAP.jpg"
+        alt="Tic Tac UAP"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/VFA-41_FA-18F_2004.jpg/640px-VFA-41_FA-18F_2004.jpg'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">US NAVY · MILITARY FOOTAGE</span>
+        <div class="gal-caption">軍方紅外線攝影機追蹤UAP影像<br>Infrared tracking of high-speed UAP by military</div>
+      </div>
+    </div>
+
+    <div class="gal-item" onclick="openModal('i4')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Roswell_UFO_museum.jpg/640px-Roswell_UFO_museum.jpg"
+        alt="Roswell 1947"
+        onerror="this.style.background='#041528';this.style.height='200px'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">USAF · ROSWELL · 1947</span>
+        <div class="gal-caption">1947年羅斯威爾UFO事件相關檔案<br>Roswell UFO Incident — New Mexico, 1947</div>
+      </div>
+    </div>
+
+    <div class="gal-item" onclick="openModal('i5')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/F-18_Hornet_breaking_sound_barrier_%28lowres%29_edit2.jpg/640px-F-18_Hornet_breaking_sound_barrier_%28lowres%29_edit2.jpg"
+        alt="Military intercept"
+        onerror="this.style.background='#041528';this.style.height='200px'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">USAF · 2025 NIGHT INTERCEPT</span>
+        <div class="gal-caption">2025年夜間攔截追逐戰示意<br>2025 failed night intercept — object split into two</div>
+      </div>
+    </div>
+
+    <div class="gal-item" onclick="openModal('i6')">
+      <img class="gal-img"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Apollo_11_lunar_module.jpg/640px-Apollo_11_lunar_module.jpg"
+        alt="Apollo astronauts"
+        onerror="this.style.background='#041528';this.style.height='200px'">
+      <div class="gal-stamp">DECLASSIFIED</div>
+      <div class="gal-foot">
+        <span class="gal-label">NASA · APOLLO · DECLASSIFIED COMMS</span>
+        <div class="gal-caption">阿波羅太空人機密通訊解密<br>Apollo astronaut classified communications now public</div>
+      </div>
+    </div>
+
+  </div>
+  <p style="text-align:center;font-size:.7rem;color:var(--dim);margin-top:12px;font-family:'Share Tech Mono',monospace;letter-spacing:1px;">
+    ▲ 點擊各圖可查看詳細說明 · Click images for details &nbsp;｜&nbsp; 部分圖片源自美國國防部官方發布及Wikipedia公有領域
+  </p>
+</div>
+
+<!-- ====================================================
+     肆、媒體報導
+     ==================================================== -->
+<div class="section">
+  <h2 class="sec-title">📰 肆、各大媒體報導 · Media Coverage</h2>
+  <p class="sec-sub">MAJOR MEDIA REPORTS · 美國 / 台灣 / 英國 / 中國主流媒體報導全覽</p>
+
+  <table class="mtable">
+    <thead>
+      <tr>
+        <th>媒體機構<br>Media Outlet</th>
+        <th>國別</th>
+        <th>主要報導內容 Key Coverage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr onclick="openModal('m1')">
+        <td><div class="mname">🔵 CNN</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>首發報導；FBI備忘錄詳情（伊拉克/敘利亞目擊）；官方「主觀詮釋」免責分析；引述NASA署長讚揚川普透明度。</td>
+      </tr>
+      <tr onclick="openModal('m2')">
+        <td><div class="mname">🟡 ABC News</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>深度分析目擊地理分佈：集中在軍事行動地帶；阿波羅17號照片；1950–60年代冷戰熱點（德、蘇）案例。</td>
+      </tr>
+      <tr onclick="openModal('m3')">
+        <td><div class="mname">🔴 NBC News</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>強調「無政府掩蓋外星接觸陰謀」；介紹PURSUE縮寫；比較Epstein Files公開模式；網站上線初期當機事故。</td>
+      </tr>
+      <tr onclick="openModal('m4')">
+        <td><div class="mname">🟢 CBS News</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>24段影片（41分鐘）詳述；希臘90度急轉彎；「橢圓青銅色金屬物體」草圖（130–195英尺長）；羅斯威爾相關檔案。</td>
+      </tr>
+      <tr onclick="openModal('m5')">
+        <td><div class="mname">📊 Bloomberg</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>「螢火蟲般光球閃爍移動」影像首報；1960年代太空人「不明粒子」紀錄；162份文件規模與內容分析。</td>
+      </tr>
+      <tr onclick="openModal('m6')">
+        <td><div class="mname">📻 NPR</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>引述赫格塞斯完整聲明；確認war.gov/info官方平台；川普「WHAT THE HELL IS GOING ON?」全文紀錄。</td>
+      </tr>
+      <tr onclick="openModal('m7')">
+        <td><div class="mname">⚔️ Task & Purpose</div></td>
+        <td><span class="badge b-us">🇺🇸 美國</span></td>
+        <td>軍事角度分析：約旦/吉布提/伊拉克飛行員報告；部分文件幾乎全頁塗黑；NASA載人任務紀錄整理。</td>
+      </tr>
+      <tr onclick="openModal('m8')">
+        <td><div class="mname">🗞 自由時報</div></td>
+        <td><span class="badge b-tw">🇹🇼 台灣</span></td>
+        <td>阿波羅17號三角光點照片詳報；五角大廈「尚無共識」表態說明；議員魯納要求公布46起UAP影片追蹤。</td>
+      </tr>
+      <tr onclick="openModal('m9')">
+        <td><div class="mname">📺 中時新聞網</div></td>
+        <td><span class="badge b-tw">🇹🇼 台灣</span></td>
+        <td>阿波羅太空人「外面像國慶煙火」目擊；川普甘迺迪/金恩文件先例比較；war.gov UFO網站復古設計報導。</td>
+      </tr>
+      <tr onclick="openModal('m10')">
+        <td><div class="mname">⚡ ETtoday</div></td>
+        <td><span class="badge b-tw">🇹🇼 台灣</span></td>
+        <td>線狀物體強光5–10秒消失報告；2025年夜間追逐戰完整紀錄；「橢圓青銅色金屬物體」描述；war.gov設計細節。</td>
+      </tr>
+      <tr onclick="openModal('m11')">
+        <td><div class="mname">🌐 聯合新聞網</div></td>
+        <td><span class="badge b-tw">🇹🇼 台灣</span></td>
+        <td>法新社引述赫格塞斯聲明；UAP正式名稱說明；美國國會2022年成立UAP專責辦公室歷史背景。</td>
+      </tr>
+      <tr onclick="openModal('m12')">
+        <td><div class="mname">📡 央視 / 新華社</div></td>
+        <td><span class="badge b-cn">🇨🇳 中國</span></td>
+        <td>「百余份檔案，真實性仍無定論」為主軸；強調五角大廈無法給出確切科學解釋；阿波羅12/17號照片報導。</td>
+      </tr>
+      <tr onclick="openModal('m13')">
+        <td><div class="mname">🇬🇧 Daily Express</div></td>
+        <td><span class="badge b-uk">🇬🇧 英國</span></td>
+        <td>率先以「Bombshell FBI Files: 4-Foot Beings in Space Suits」引爆全球；1966年備忘錄外星生物細節詳述。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====================================================
+     伍、官方立場
+     ==================================================== -->
+<div class="section">
+  <h2 class="sec-title">⚖️ 伍、官方立場與聲明 · Official Stance</h2>
+  <p class="sec-sub">GOVERNMENT POSITION · OFFICIAL STATEMENTS</p>
+
+  <div class="cards">
+    <div class="card" onclick="openModal('st1')">
+      <span class="card-icon">🇺🇸</span>
+      <span class="card-tag">TRUMP · TRUTH SOCIAL</span>
+      <h3>川普：「讓人民自己決定！」<br>Let the People Decide</h3>
+      <p>川普於Truth Social發文：「讓人民自己決定——<strong>WHAT THE HELL IS GOING ON?</strong> 好好享受吧！」並稱此舉是以「完全且最大限度的透明度」所指示的榮耀行動。</p>
+    </div>
+    <div class="card" onclick="openModal('st2')">
+      <span class="card-icon">🪖</span>
+      <span class="card-tag">PETE HEGSETH · DOD</span>
+      <h3>國防部長：機密太久<br>Time for Transparency</h3>
+      <p>赫格塞斯：「這些藏在機密分類下的檔案，長期以來讓外界有<strong>正當理由</strong>不斷揣測——現在是時候讓美國人民親自看看的時候了。」</p>
+    </div>
+    <div class="card" onclick="openModal('st3')">
+      <span class="card-icon">🔭</span>
+      <span class="card-tag">JARED ISAACMAN · NASA</span>
+      <h3>NASA署長：探索是核心使命<br>Pursuit of Knowledge</h3>
+      <p>艾薩克曼讚揚川普推動透明度，稱「我們將對已知的事實、<strong>尚未理解的部分</strong>，以及一切有待發現的事物保持坦誠。探索與追求知識是NASA的核心使命。」</p>
+    </div>
+    <div class="card" onclick="openModal('st4')">
+      <span class="card-icon">⚠️</span>
+      <span class="card-tag">OFFICIAL DISCLAIMER</span>
+      <h3>官方免責聲明<br>Not Confirmed — Unresolved</h3>
+      <p>五角大廈聲明：文件中的「<strong>描述性與估計性語言</strong>」反映撰寫者的「主觀詮釋」，許多事件因資料不足，仍列為「<strong>未解決（Unresolved）</strong>」。</p>
+    </div>
+  </div>
+
+  <div class="concl">
+    <span class="q-trump">"WHAT THE HELL IS GOING ON?"  — Donald Trump</span>
+    <p>
+      儘管此次解密行動創下歷史規模，美國政府目前仍<strong style="color:var(--yellow)">未正式確認外星生命的存在</strong>，亦未承認曾與外星人有過任何接觸。
+      五角大廈強調，許多事件可能的解釋包括<strong style="color:var(--electric)">天氣效應、無人機、氣球或感測器失真</strong>。
+      然而，1966年FBI人形生物目擊、阿波羅月球異象、2025年飛行器分裂追逐事件等紀錄，
+      依然是人類歷史上最引人深思的懸案，正式留存於美國政府公開檔案之中，永久向全人類開放。
+    </p>
+    <p>
+      Despite the unprecedented release, the U.S. government has not officially confirmed extraterrestrial life.
+      Yet the 1966 humanoid sightings, Apollo lunar anomalies, and 2025 intercept failures
+      now stand permanently in the public record — available to all at
+      <strong style="color:var(--electric)">war.gov/UFO</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ====================================================
+     FOOTER
+     ==================================================== -->
+<footer>
+  <p>🛸 UFO 解密檔案特別報告 · Pentagon UAP Declassified Files Special Report</p>
+  <p>資料來源 Sources：CNN · ABC News · NBC News · CBS News · Bloomberg · NPR · Task & Purpose ·
+     自由時報 · 中時新聞網 · ETtoday · 聯合新聞網 · 央視/新華社 · Daily Express</p>
+  <p>官方檔案網站 Official Archive：<a href="https://www.war.gov/UFO/" target="_blank">war.gov/UFO</a></p>
+  <p>製作日期 Published：2026.05.09 · 本報告內容基於各主流媒體公開報導，不代表任何政治立場。</p>
+  <p style="margin-top:8px;font-size:.58rem;opacity:.35;">
+    PURSUE · Presidential Unsealings and Reporting System for UAP Encounters · Classification Status: PUBLIC
+  </p>
+</footer>
+
+<!-- ====================================================
+     MODAL
+     ==================================================== -->
+<div class="m-overlay" id="overlay" onclick="closeOut(event)">
+  <div class="m-box" id="mbox">
+    <button class="m-close" onclick="closeModal()">✕ CLOSE</button>
+    <h2 id="mtitle"></h2>
+    <div id="mbody"></div>
+  </div>
+</div>
+
+<!-- ====================================================
+     JAVASCRIPT
+     ==================================================== -->
+<script>
+/* ------ MODAL DATA ------ */
+const M = {
+  s1:{t:'📂 162份解密文件',b:`<p>五角大廈首批公開<strong>162份</strong>文件，涵蓋：</p><p>• 舊的國務院電報<br>• FBI歷史目擊檔案<br>• NASA載人任務機密通訊<br>• 國防部軍方備忘錄<br>• 約24段UAP影片（共41分鐘）<br>• 多張歷史及近代官方照片</p><p>未來將以「滾動方式」每隔幾週持續釋出新批次。</p><p><strong>官方網站：</strong><a href="https://www.war.gov/UFO/" target="_blank">war.gov/UFO</a></p>`},
+  s2:{t:'📅 跨越80年歷史記錄',b:`<p>此次文件時間跨度超過<strong>80年</strong>，從1940年代末一直延伸至2026年。</p><p>• <strong>1940s–1960s：</strong>冷戰時期大量軍民目擊報告<br>• <strong>1969–1972：</strong>阿波羅登月任務機密通訊<br>• <strong>2020–2026：</strong>現代軍方紅外線影像</p>`},
+  s3:{t:'🎥 41分鐘官方影片',b:`<p>約<strong>24段影片共41分鐘</strong>，記錄2020–2026年全球目擊事件。</p><p>包括希臘90度急轉彎、印太地區橄欖球形物體、敘利亞橙色透明區域、西部美國紅外線影像等。來源：CBS News</p>`},
+  s4:{t:'🏛️ 五大政府機構聯合參與',b:`<p>1. 五角大廈（國防部）— 主導機構<br>2. FBI（聯邦調查局）— 提供大量歷史目擊檔案<br>3. NASA（太空總署）— 阿波羅任務通訊紀錄<br>4. 國家情報總監辦公室 — 協調情報解密<br>5. 能源部 — 技術評估文件</p><p>白宮統籌全局，建立PURSUE系統。</p>`},
+  s5:{t:'📜 最早紀錄：1947年羅斯威爾',b:`<p>最早記錄可追溯至<strong>1947年羅斯威爾UFO事件</strong>。</p><p>FBI達拉斯辦事處備忘錄描述一名軍方少校報告稱，在新墨西哥州發現飛碟殘骸。大量1947–1968年間目擊報告亦包含於FBI大型文件卷宗之中。</p>`},
+  bg1:{t:'🏛️ 川普下令解密背景',b:`<p>2026年2月，川普在Truth Social發文：</p><div class="m-quote">「鑑於各界對此議題高度關注，本人將指示相關部會與政府機構，正式啟動辨識與解密程序，公開所有涉及外星生命、UFO與UAP的檔案與資訊，以實現完全且最大限度的透明度。」</div><p>此前川普已陸續公布甘迺迪及馬丁·路德·金恩遇刺案相關紀錄，顯示其政府對歷史機密文件公開的一貫政策取向。</p>`},
+  bg2:{t:'🌐 PURSUE 跨機構解密計畫',b:`<p><strong>PURSUE</strong> = Presidential Unsealings and Reporting System for UAP Encounters（UAP目擊總統解密與報告系統）</p><p>設計模式類似2025年12月司法部釋出Epstein Files的方式。官方網站 war.gov/UFO 採復古軍事風格設計，頁面展示黑白軍事飛行物圖片，象徵機密資料的解封。</p>`},
+  bg3:{t:'🔄 滾動式持續公開計畫',b:`<p>五角大廈明確表示，5月8日的首批釋出「只是第一步」，未來將每隔幾週持續新增文件。</p><p>共和黨眾議員魯納（Anna Paulina Luna）已致函要求政府公布吹哨者指出的<strong>46起UAP事件影片</strong>，預計在後續批次中陸續公開。</p>`},
+  r1:{t:'🗂 FBI大型機密卷宗（1947–1968）',b:`<p>此份FBI大型文件包含<strong>數百頁</strong>目擊者證詞與公眾報告，時間橫跨1947–1968年。</p><p>此次公布版本比先前FBI自行釋出的版本<strong>遮蔽更少</strong>，揭露更多重要細節。記載的可信目擊者包括執法人員、執勤軍方人員及商業航空機師。</p><p style="font-size:.8rem;color:var(--dim);">來源：CNN, NBC News</p>`},
+  r2:{t:'👽 1966年FBI備忘錄：人形生物目擊（最震撼）',b:`<p>1966年10月19日FBI內部備忘錄，全球最受矚目的解密文件之一。</p><p><strong>目擊描述：</strong></p><div class="m-quote">目擊者稱曾看見「身高三至四英尺（約90–120公分）的人形生物，身穿疑似太空衣、頭戴頭盔，從已降落的飛行器旁走出來。」</div><p><strong>飛行物特性：</strong><br>• 以「驚人速度」無聲移動<br>• 可在空中完全靜止懸停<br>• 瞬間高速離去並從底部發出閃光</p><p><strong>1965年被記載為UFO目擊事件最多的一年。</strong>所有報告者均屬「可信賴個人」。</p><p style="font-size:.8rem;color:var(--dim);">來源：Daily Express, AOL News, New Kerala</p>`},
+  r3:{t:'🌙 阿波羅任務月球異象解密',b:`<p><strong>阿波羅17號（1972）：</strong><br>照片顯示月球上空出現<strong>3個呈三角形排列的光點</strong>，初步分析認為可能是「實體物體」，官方稱「對此異常現象的性質尚無共識」。</p><p><strong>太空人通訊紀錄：</strong><br>• 描述窗外景象<strong>「就像美國7月4日國慶日的煙火」</strong><br>• 記載明亮碎片和微粒在空中不停翻轉<br>• 形態奇特，與已知太空現象完全不同</p><p style="font-size:.8rem;color:var(--dim);">來源：自由時報, 中時新聞網, ETtoday, Bloomberg</p>`},
+  r4:{t:'🚀 太空人目擊「不明粒子」',b:`<p>1960年代NASA載人任務通訊記錄中，美國太空人描述在飛船外部觀察到<strong>不明「粒子」</strong>現象。</p><p>Bloomberg報導指出，這些記錄均納入NASA載人太空飛行機密通訊文件，此次是首次完整對外公開。</p><p style="font-size:.8rem;color:var(--dim);">來源：Bloomberg, Task & Purpose</p>`},
+  r5:{t:'🎥 現代軍方影像（2020–2026）',b:`<p>約<strong>24段影片（41分鐘）</strong>：</p><p>• <strong>希臘（2023）：</strong>80英里/小時進行多次<strong>90度急轉彎</strong><br>• <strong>印太地區：</strong>橄欖球形不明物體<br>• <strong>敘利亞：</strong>兩個半透明橙色區域，各僅出現兩秒<br>• <strong>2023年9月FBI報告：</strong>無人機飛行員目擊「線狀物體」，強光持續5–10秒後突然熄滅消失<br>• <strong>FBI草圖：</strong>「橢圓青銅色金屬物體，從強光中現身，長130–195英尺，瞬間消失」</p><p style="font-size:.8rem;color:var(--dim);">來源：CBS News, ETtoday</p>`},
+  r6:{t:'✈️ 2025年夜間追逐戰',b:`<p>事件完整經過：</p><p>① 美軍軍機鎖定<strong>往西移動</strong>的不明飛行物<br>② 對方突然<strong>懸浮靜止</strong><br>③ 瞬間加速並<strong>分裂成兩個個體</strong><br>④ 兩體往東方向高速逃逸<br>⑤ 軍方<strong>宣告放棄追捕</strong></p><p>這種飛行特性——懸停、瞬間加速、分裂——完全超出目前人類已知的飛行器技術範疇。</p><p style="font-size:.8rem;color:var(--dim);">來源：Yahoo News Taiwan, ETtoday</p>`},
+  r7:{t:'🌍 中東地區多起目擊事件',b:`<p>• <strong>2022年伊拉克：</strong>「一個可能的小型UAP」<br>• <strong>2024年敘利亞：</strong>「來源不明的多道強光」<br>• <strong>2023年（多地）：</strong>三組探員目擊橙色大球體向外發射紅色小球<br>• 另有阿聯酋及希臘的美軍報告</p><p>ABC新聞分析：目擊事件集中在軍事行動地帶，很可能是因為美軍在這些地區部署了最先進的監控設備。</p><p style="font-size:.8rem;color:var(--dim);">來源：CNN, ABC News</p>`},
+  i1:{t:'🏛️ 五角大廈正式發布 · 2026年5月8日',b:`<p>美國五角大廈（美國戰爭部），正式透過新網站 <strong>war.gov/UFO</strong> 向全球公眾開放162份UAP解密文件，實現「無需安全許可，即可即時存取」。</p><p>該網站採用復古軍事風格設計，象徵長期封存於機密之中的資料，終於向世人敞開大門。</p>`},
+  i2:{t:'🌙 阿波羅17號 · 1972年月球任務',b:`<p><strong>阿波羅17號</strong>是NASA最後一次人類登月任務（1972年12月）。</p><p>此次解密的一張任務照片顯示，月球上空出現<strong>3個呈三角形排列的光點</strong>。五角大廈初步分析：可能是「<strong>實體物體</strong>」，但「對此異常現象的性質尚無共識」。</p>`},
+  i3:{t:'✈️ 美軍紅外線攝影機 · UAP追蹤影像',b:`<p>此次公開的24段影片中，多數為<strong>紅外線攝影機追蹤UAP</strong>的畫面。</p><p>包括希臘上空80英里/小時進行90度急轉彎的物體、螢火蟲般閃爍移動的光球、短暫出現後瞬間消失的橙色半透明區域等。</p>`},
+  i4:{t:'📜 1947年羅斯威爾UFO事件',b:`<p>1947年羅斯威爾事件是UFO研究史上最著名的案例，發生於新墨西哥州。</p><p>此次解密文件包含FBI達拉斯辦事處備忘錄，描述軍方少校通報稱發現飛碟殘骸。美軍《羅斯威爾報告》於1997年發布，官方說法是殘骸來自秘密高空氣球計畫（Project Mogul），但爭議至今未息。</p>`},
+  i5:{t:'✈️ 2025年夜間攔截追逐戰',b:`<p>2025年美軍夜間追逐戰是此次解密文件中最震撼的近代紀錄。美軍軍機試圖攔截一架不明飛行物，對方卻突然懸浮靜止，隨後瞬間加速，並分裂成兩個個體往東方向高速逃逸。軍方最終宣告放棄追捕。此事件完全超出目前已知飛行器技術的物理極限。</p>`},
+  i6:{t:'🚀 阿波羅太空人機密通訊解密',b:`<p>此次公開的NASA載人太空飛行機密通訊紀錄，涵蓋阿波羅11、12、17號任務太空人在軌道及月球表面的目擊陳述。</p><p>太空人形容窗外景象「就像美國7月4日國慶日的煙火」，亮光四射。另有記載明亮碎片和微粒在空中不停翻轉的奇異景象。</p>`},
+  m1:{t:'🔵 CNN 報導重點',b:`<p><strong>發布時間：</strong>2026年5月8日上午9:16 ET</p><p>首發報導解密行動全文；詳述FBI備忘錄（伊拉克/敘利亞）；分析官方「主觀詮釋」免責聲明；引述NASA署長艾薩克曼讚揚川普透明度。</p><p><a href="https://www.cnn.com/2026/05/08/politics/ufo-files-pentagon-release-aliens" target="_blank">→ CNN原文報導</a></p>`},
+  m2:{t:'🟡 ABC News 報導重點',b:`<p>深度分析目擊事件地理分佈，指出大量案例集中在軍事行動活躍地帶附近。提供阿波羅17號月球照片。指出1950–60年代冷戰熱點（德國、蘇聯）為目擊高發地帶。</p><p><a href="https://abcnews.com/Politics/pentagon-begins-release-decades-unresolved-ufo-files/story?id=132780534" target="_blank">→ ABC News原文報導</a></p>`},
+  m3:{t:'🔴 NBC News 報導重點',b:`<p>強調「文件不顯示任何政府掩蓋外星接觸陰謀」；介紹PURSUE計畫縮寫全名；比較Epstein Files公開模式；報導政府網站上線初期出現當機問題。</p><p><a href="https://www.nbcnews.com/science/ufos-and-anomalous-phenomena/ufo-uap-files-pentagon-release-trump-rcna344204" target="_blank">→ NBC News原文報導</a></p>`},
+  m4:{t:'🟢 CBS News 報導重點',b:`<p>詳述24段影片（共41分鐘）內容；希臘90度急轉彎（80英里/小時）；「橢圓青銅色金屬物體」目擊草圖（130-195英尺長）；羅斯威爾1947年事件相關檔案。</p><p><a href="https://www.cbsnews.com/news/pentagon-begins-release-ufo-files/" target="_blank">→ CBS News原文報導</a></p>`},
+  m5:{t:'📊 Bloomberg 報導重點',b:`<p>最早報導「螢火蟲般光球閃爍移動」影像；引述1960年代太空人目擊「不明粒子」紀錄；簡明分析162份文件規模與內容。</p><p><a href="https://www.bloomberg.com/news/articles/2026-05-08/pentagon-releases-declassified-ufo-files-on-government-website" target="_blank">→ Bloomberg原文報導</a></p>`},
+  m6:{t:'📻 NPR 報導重點',b:`<p>引述國防部長赫格塞斯完整聲明；確認war.gov/info為官方平台；記載川普「WHAT THE HELL IS GOING ON?」留言；確認加巴德稱此為「持續工作的第一步」。</p><p><a href="https://www.npr.org/2026/05/08/g-s1-121186/ufo-files-released-defense-department" target="_blank">→ NPR原文報導</a></p>`},
+  m7:{t:'⚔️ Task & Purpose 報導重點',b:`<p>軍事專業角度深度分析：約旦、吉布提、伊拉克現役飛行員報告（2020–2024）；指出部分文件幾乎完全塗黑（一份六頁僅餘一行電文）；整理NASA載人任務相關紀錄。</p><p><a href="https://taskandpurpose.com/news/pentagon-ufo-files-2026/" target="_blank">→ Task & Purpose原文報導</a></p>`},
+  m8:{t:'🗞 自由時報 報導重點',b:`<p>詳報阿波羅17號三角光點照片；說明五角大廈「對異常現象性質尚無共識」的官方表態；追蹤共和黨議員魯納要求公布46起UAP影片的進展；說明美國國會2022年成立UAP專責辦公室歷史背景。</p><p><a href="https://news.ltn.com.tw/news/world/breakingnews/5430789" target="_blank">→ 自由時報原文報導</a></p>`},
+  m9:{t:'📺 中時新聞網 報導重點',b:`<p>報導阿波羅太空人「外面像國慶日煙火」目擊紀錄；比較川普過去公布甘迺迪/金恩暗殺文件的先例；收錄Daily Mail等英國媒體Twitter/X推文；詳述war.gov UFO網站設計。</p><p><a href="https://www.chinatimes.com/realtimenews/20260509002547-260408" target="_blank">→ 中時新聞網原文報導</a></p>`},
+  m10:{t:'⚡ ETtoday 報導重點',b:`<p>詳述「線狀物體發強光5–10秒後突然消失」無人機飛行員報告；完整報導2025年夜間追逐戰（懸停→分裂→逃逸→放棄）；記載「橢圓青銅色金屬物體」描述；報導川普2月宣布解密計畫。</p><p><a href="https://www.ettoday.net/news/20260508/3162868.htm" target="_blank">→ ETtoday原文報導</a></p>`},
+  m11:{t:'🌐 聯合新聞網 報導重點',b:`<p>引用法新社引述赫格塞斯完整聲明；確認文件以「不明異常現象（UAP）」為UFO政府正式名稱；說明美國國會2022年成立UAP專案調查辦公室的歷史背景。</p><p><a href="https://udn.com/news/story/6813/9491588" target="_blank">→ 聯合新聞網原文報導</a></p>`},
+  m12:{t:'📡 央視 / 新華社 報導重點',b:`<p>以「美軍方解密百余份不明飛行物檔案，真實性仍無定論」為主軸報導；重點說明五角大廈「無法給出確切科學解釋」的謹慎態度；提及阿波羅12/17號照片；強調「相關觀測數據有限，無法作科學確定解釋」。</p>`},
+  m13:{t:'🇬🇧 Daily Express 報導重點',b:`<p><strong>（英國最早大篇幅報導媒體）</strong></p><p>率先以「Bombshell FBI Files Reveal 'Four-Foot' Beings in Space Suits and Helmets」為標題引爆全球關注；詳述1966年FBI備忘錄中對外星人形生物的描述細節；強調UFO可「高速移動、靜止懸停、瞬間離去」的特性。其報導在全球社群媒體上廣泛流傳，成為帶動此議題國際關注的關鍵英文報導之一。</p>`},
+  st1:{t:'🇺🇸 川普官方聲明',b:`<p>川普總統在Truth Social發文：</p><div class="m-quote">「以完全且最大限度的透明度之努力，本人榮幸地指示本屆政府，辨識並提供與外星生命、不明空中現象（UAP）及不明飛行物（UFO）相關的政府文件。讓人民自己決定——WHAT THE HELL IS GOING ON? 好好享受吧！」</div>`},
+  st2:{t:'🪖 國防部長赫格塞斯聲明',b:`<p>五角大廈官方Facebook發文：</p><div class="m-quote">「這些藏在機密分類下的檔案，長期以來讓外界有正當理由不斷揣測——現在是時候讓美國人民親自看看的時候了。」</div><p>赫格塞斯確認，此次行動是「第一步」，五角大廈將持續滾動公開更多解密資料。</p>`},
+  st3:{t:'🔭 NASA署長艾薩克曼聲明',b:`<p>NASA署長賈里德·艾薩克曼（Jared Isaacman）在X上發文：</p><div class="m-quote">「我們將對已知的事實、尚未理解的部分，以及一切有待發現的事物保持坦誠。探索與追求知識是NASA使命的核心，因為我們致力於解鎖宇宙的奧秘。」</div>`},
+  st4:{t:'⚠️ 官方免責聲明與立場',b:`<p>五角大廈官方免責聲明要點：</p><p>• 文件中的「描述性與估計性語言」反映撰寫者的「<strong>主觀詮釋</strong>」<br>• 並非科學驗證的確定事實<br>• 許多事件因資料不足，仍列為「<strong>未解決（Unresolved）</strong>」</p><p><strong>可能的替代解釋：</strong>天氣效應、無人機、氣球、感測器失真、已知但機密的軍事技術。</p><p>NBC：「文件顯示沒有任何跡象表明美國政府曾與外星人互動，或有理由相信外星生命造訪過地球。」</p>`}
+};
+
+function openModal(id){
+  const d=M[id]; if(!d) return;
+  document.getElementById('mtitle').textContent=d.t;
+  document.getElementById('mbody').innerHTML=d.b;
+  document.getElementById('overlay').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('on');
+  document.body.style.overflow='';
+}
+function closeOut(e){
+  if(e.target===document.getElementById('overlay')) closeModal();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ------ COUNTER ANIMATION ------ */
+function animCount(el,target){
+  const isYear=target>1000;
+  let v=isYear?target-25:0;
+  const step=(target-v)/(1600/16);
+  const t=setInterval(()=>{
+    v+=step;
+    if(v>=target){ v=target; clearInterval(t); }
+    el.textContent=Math.floor(v)+(isYear?'':'');
+  },16);
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.querySelectorAll('.stat-num').forEach(n=>{
+        const raw=parseInt(n.dataset.target||n.textContent);
+        if(raw) animCount(n,raw);
+      });
+      obs.unobserve(en.target);
+    }
+  });
+},{threshold:.5});
+const sb=document.querySelector('.stats-bar');
+if(sb) obs.observe(sb);
+
+/* ------ FADE-IN ON SCROLL ------ */
+const fi=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.style.opacity='1';
+      en.target.style.transform='translateY(0)';
+      fi.unobserve(en.target);
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll('.tl-item,.card,.gal-item').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(22px)';
+  el.style.transition='opacity .55s ease, transform .55s ease';
+  fi.observe(el);
+});
+
+/* ------ HERO FADE ------ */
+const hd=document.querySelector('.hero-desc');
+if(hd){ hd.style.opacity='0'; setTimeout(()=>{ hd.style.transition='opacity 1.6s'; hd.style.opacity='1'; },700); }
+</script>
+</body>
+</html>
